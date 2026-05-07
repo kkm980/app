@@ -1,0 +1,94 @@
+{
+  "theme": {
+    "mode": "dark_and_light",
+    "archetype": "Archetype 4 (Swiss & High-Contrast) + Liquid Glassmorphism 2026",
+    "description": "A high-end, distraction-free writing environment blending Swiss typography precision with 2026 'Liquid Glass' glassmorphism. The editor feels like a floating crystal slate over a dynamic mesh background.",
+    "colors": {
+      "dark": {
+        "background": "#050505",
+        "surface": "rgba(25, 25, 30, 0.6)",
+        "surface_border": "rgba(255, 255, 255, 0.08)",
+        "text_primary": "#FFFFFF",
+        "text_secondary": "rgba(255, 255, 255, 0.65)",
+        "accent": "#818CF8",
+        "accent_hover": "#A5B4FC",
+        "danger": "#EF4444"
+      },
+      "light": {
+        "background": "#FDFDFD",
+        "surface": "rgba(255, 255, 255, 0.7)",
+        "surface_border": "rgba(0, 0, 0, 0.08)",
+        "text_primary": "#0A0A0A",
+        "text_secondary": "rgba(10, 10, 10, 0.65)",
+        "accent": "#4F46E5",
+        "accent_hover": "#4338CA",
+        "danger": "#DC2626"
+      }
+    }
+  },
+  "typography": {
+    "fonts": {
+      "heading": "'Cabinet Grotesk', sans-serif",
+      "body": "'Work Sans', sans-serif",
+      "mono": "'JetBrains Mono', monospace"
+    },
+    "hierarchy": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl tracking-tighter font-medium",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl tracking-tight font-medium",
+      "h3": "text-xl sm:text-2xl font-medium",
+      "body": "text-base leading-relaxed",
+      "overline": "text-xs tracking-[0.2em] uppercase font-bold",
+      "code": "text-sm font-mono"
+    }
+  },
+  "glassmorphism": {
+    "container": "backdrop-blur-2xl backdrop-saturate-150 rounded-2xl border",
+    "dark_classes": "bg-black/40 border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)]",
+    "light_classes": "bg-white/60 border-black/5 shadow-[0_8px_32px_rgba(0,0,0,0.05)]",
+    "toolbar": "backdrop-blur-xl backdrop-saturate-150 sticky top-4 z-50 rounded-full border px-4 py-2 flex items-center gap-2",
+    "toolbar_dark": "bg-black/60 border-white/10",
+    "toolbar_light": "bg-white/70 border-black/10"
+  },
+  "components": {
+    "tiptap_editor": {
+      "instructions": "Wrap the Tiptap editor in a minimal glass container. Remove default browser outlines on focus. Add extensive formatting options. Code blocks must use a syntax highlighter with a language dropdown and a copy button positioned in the top right corner of the block.",
+      "styles": "prose prose-lg dark:prose-invert max-w-3xl mx-auto focus:outline-none"
+    },
+    "blog_card": {
+      "instructions": "Use grid layout for the blog feed. Cards should feature the glassmorphism aesthetic. Hover state: slight lift (-translate-y-1) and increased inner border opacity.",
+      "layout": "col-span-1 flex flex-col gap-4 p-6"
+    },
+    "animations": {
+      "page_transition": "Framer motion opacity and y-axis slight slide (y: 20 -> 0).",
+      "hover_effects": "All buttons should have smooth scale (0.98) and background color transitions. Text links use an animated underline."
+    }
+  },
+  "layout_and_spacing": {
+    "global_padding": "px-6 md:px-12 lg:px-24",
+    "section_gap": "gap-12 md:gap-24",
+    "editor_maxWidth": "max-w-4xl mx-auto",
+    "grid_system": "grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+  },
+  "media": {
+    "background_images": {
+      "dark_mode": "https://static.prod-images.emergentagent.com/jobs/23c02827-a91f-4f96-a828-02fa872ea72f/images/6a26b7a342153f836914efbb4e016d1015c36765c98a5a9eb475159c86dc019e.png",
+      "light_mode": "https://static.prod-images.emergentagent.com/jobs/23c02827-a91f-4f96-a828-02fa872ea72f/images/f2b433a5d19b2b66c48eeacdf7903de2014bccfcce95525e55e48d324cdb3a6c.png",
+      "implementation": "Place as fixed background with object-cover, spanning 100vw and 100vh. Content flows over it."
+    },
+    "sample_covers": [
+      "https://images.unsplash.com/photo-1622579522112-3b69c47d6427?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2OTF8MHwxfHNlYXJjaHwyfHxtaW5pbWFsaXN0JTIwbW9kZXJuJTIwd29ya3NwYWNlJTIwZGVza3xlbnwwfHx8fDE3NzgxNDM1MDF8MA&ixlib=rb-4.1.0&q=85",
+      "https://images.unsplash.com/photo-1622579522991-f2c1089b8fc2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2OTF8MHwxfHNlYXJjaHwzfHxtaW5pbWFsaXN0JTIwbW9kZXJuJTIwd29ya3NwYWNlJTIwZGVza3xlbnwwfHx8fDE3NzgxNDM1MDF8MA&ixlib=rb-4.1.0&q=85",
+      "https://images.unsplash.com/photo-1622579522120-85a1669d76b6?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2OTF8MHwxfHNlYXJjaHw0fHxtaW5pbWFsaXN0JTIwbW9kZXJuJTIwd29ya3NwYWNlJTIwZGVza3xlbnwwfHx8fDE3NzgxNDM1MDF8MA&ixlib=rb-4.1.0&q=85"
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Install and use lucide-react for icons.",
+    "Install and configure Tiptap editor with extensions for: Color, TextStyle, Highlight, TextAlign, Link, Image, CodeBlockLowlight, Underline, Strike.",
+    "Use framer-motion for page transitions and micro-interactions.",
+    "Create a Redux slice for managing the blog posts array (simulating DB). Fields: id, title, content (HTML/JSON), coverImage, tags, readingTime, createdAt.",
+    "Create a 'Theme' toggle that updates standard Tailwind 'dark' class on HTML tag and updates the background image accordingly.",
+    "DO NOT use placeholder dummy images. Use the provided sample_covers for initial state.",
+    "The UI must feel like a premium macOS native app running in the browser, leveraging the Glassmorphism container variables extensively.",
+    "Ensure all buttons and inputs have the required data-testid attributes."
+  ]
+}
