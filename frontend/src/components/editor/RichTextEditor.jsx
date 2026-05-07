@@ -35,6 +35,8 @@ export default function RichTextEditor({
       StarterKit.configure({
         codeBlock: false,
         heading: { levels: [1, 2, 3] },
+        link: false,
+        underline: false,
       }),
       TextStyle,
       Color,

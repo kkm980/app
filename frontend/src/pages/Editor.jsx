@@ -32,9 +32,7 @@ export default function Editor() {
   const existing = useSelector(selectPostById(id));
   const fileRef = useRef(null);
 
-  const [title, setTitle] = useState(
-    existing?.title || "<h1>Your title goes here</h1>",
-  );
+  const [title, setTitle] = useState(existing?.title || "");
   const [content, setContent] = useState(existing?.content || "");
   const [coverImage, setCoverImage] = useState(
     existing?.coverImage || SAMPLE_COVERS[0],
