@@ -1,0 +1,28 @@
+{
+  "summary": "Frontend-only E2E testing of Prism blog editor (Redux-only, no backend). All critical flows verified: home with 3 seed cards, theme toggle, search/tag filters, navbar Write nav, editor with title/cover/tags/body, toolbar (bold/italic/codeblock/link), code block language select + copy, link popover with style, publish -> post view, edit existing post via pencil and via post-edit-btn, delete with AlertDialog confirmation reducing card count.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "RichTextEditor (Tiptap)", "issue": "Duplicate Tiptap extensions registered: 'link' and 'underline'. Tiptap warning emitted on every editor mount. Indicates StarterKit/extra extensions both adding link & underline. Should remove the duplicates from extensions array (or configure StarterKit accordingly).", "selector": ".ProseMirror", "priority": "MEDIUM"},
+      {"component": "Editor title (Tiptap)", "issue": "Title placeholder appears to be real content rather than a Placeholder extension: typing inserted into middle producing 'Your title goes heMy Test Blog Postre'. Users must clear the placeholder manually before typing. Use Placeholder extension or empty initial content.", "selector": "[data-testid='editor-page'] .ProseMirror:first-child", "priority": "HIGH"}
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Remove duplicate Tiptap extensions ('link', 'underline') in /app/frontend/src/components/editor/RichTextEditor.jsx (likely registered both via StarterKit and explicitly). This silences the duplicate-extension warning and prevents potential conflicts.",
+    "Fix title editor to use Placeholder extension instead of pre-filled 'Your title goes here' content so users don't have to delete the placeholder before typing."
+  ],
+  "critical_code_review_comments": [
+    "Tiptap duplicate extensions warning indicates StarterKit already includes link/underline; explicit extensions should be removed or StarterKit configured with link:false, underline:false.",
+    "Title editor should use @tiptap/extension-placeholder rather than initial content, otherwise placeholder text becomes part of saved post if user only edits partially."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (frontend-only)", "frontend": "92%"},
+  "seed_data_creation": "None (Redux seed posts already provided by app).",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "All listed flows pass including: theme toggle, search, tag filter, navbar Write nav, cover/tags/title/body editors, toolbar buttons (bold/italic/codeblock/link), code block (lang select + copy), link popover (style default), publish->post view, post-edit-btn -> editor (Update label) -> save, home edit-pencil -> editor with existing data, delete with confirm-delete reduces feed (3->2). Two issues found: Tiptap duplicate extensions warning and title editor uses pre-filled content instead of Placeholder. After main agent fixes, retest editor title typing UX and verify no Tiptap warnings.",
+  "rca of the issue": "Tiptap warning 'Duplicate extension names found: link, underline' arises because StarterKit (or another bundled kit) already registers Link and Underline, and RichTextEditor.jsx adds them again explicitly. Fix: pass {link:false, underline:false} to StarterKit or remove the explicit add. The title placeholder issue is RCA: title Tiptap editor is initialized with content '<h1>Your title goes here</h1>' instead of using @tiptap/extension-placeholder; clicking places cursor inside this text causing concatenation."
+}
